@@ -354,7 +354,7 @@ class Widget_Command extends WP_CLI_Command {
 			WP_CLI::error( 'A new position or new sidebar must be specified.' );
 		}
 
-		list( $name, $option_index, $current_sidebar_id, $current_sidebar_index ) = $this->get_widget_data( $widget_id );
+		list( , , $current_sidebar_id, $current_sidebar_index ) = $this->get_widget_data( $widget_id );
 
 		$new_sidebar_id = ! empty( $assoc_args['sidebar-id'] ) ? $assoc_args['sidebar-id'] : $current_sidebar_id;
 		$this->validate_sidebar( $new_sidebar_id );
@@ -401,7 +401,7 @@ class Widget_Command extends WP_CLI_Command {
 				continue;
 			}
 
-			list( $name, $option_index, $sidebar_id, $sidebar_index ) = $this->get_widget_data( $widget_id );
+			list( , , $sidebar_id, $sidebar_index ) = $this->get_widget_data( $widget_id );
 			if ( 'wp_inactive_widgets' === $sidebar_id ) {
 				WP_CLI::warning( sprintf( "'%s' is already deactivated.", $widget_id ) );
 				continue;
@@ -571,7 +571,8 @@ class Widget_Command extends WP_CLI_Command {
 			} else {
 				foreach ( $widgets as $widget ) {
 					$widget_id = $widget->id;
-					list( $name, $option_index, $new_sidebar_id, $sidebar_index ) = $this->get_widget_data( $widget_id );
+
+					list( , , $new_sidebar_id, $sidebar_index ) = $this->get_widget_data( $widget_id );
 					$this->move_sidebar_widget(
 						$widget_id,
 						$new_sidebar_id,
@@ -613,7 +614,7 @@ class Widget_Command extends WP_CLI_Command {
 		$sidebars_widgets = $this->wp_get_sidebars_widgets();
 
 		$widget_exists = false;
-		foreach ( $sidebars_widgets as $sidebar_id => $widgets ) {
+		foreach ( $sidebars_widgets as $widgets ) {
 
 			if ( in_array( $widget_id, $widgets, true ) ) {
 				$widget_exists = true;
