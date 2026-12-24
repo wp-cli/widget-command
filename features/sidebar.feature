@@ -36,7 +36,12 @@ Feature: Manage WordPress sidebars
     Given a sidebar-update.php file:
       """
       <?php
-      update_option( 'sidebars_widgets', array_merge( wp_get_sidebars_widgets(), [ 'orphaned-sidebar-1' => [] ] ) );
+      $sidebars_widgets = get_option( 'sidebars_widgets', [] );
+      if ( ! is_array( $sidebars_widgets ) ) {
+          $sidebars_widgets = [];
+      }
+      $sidebars_widgets['orphaned-sidebar-1'] = [];
+      update_option( 'sidebars_widgets', $sidebars_widgets );
       """
     When I run `wp eval-file sidebar-update.php`
     And I run `wp sidebar list --inactive --fields=id --format=csv`
