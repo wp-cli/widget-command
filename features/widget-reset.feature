@@ -175,10 +175,13 @@ Feature: Reset WordPress sidebars
     Given a widget-orphaned-reset.php file:
       """
       <?php
-      $w = wp_get_sidebars_widgets();
-      $w['orphaned-sidebar-1'] = $w['sidebar-1'];
-      $w['sidebar-1'] = [];
-      update_option( 'sidebars_widgets', $w );
+      $sidebars_widgets = get_option( 'sidebars_widgets', [] );
+      if ( ! is_array( $sidebars_widgets ) ) {
+          $sidebars_widgets = [];
+      }
+      $sidebars_widgets['orphaned-sidebar-1'] = $sidebars_widgets['sidebar-1'] ?? [];
+      $sidebars_widgets['sidebar-1']          = [];
+      update_option( 'sidebars_widgets', $sidebars_widgets );
       """
     When I run `wp eval-file widget-orphaned-reset.php`
 
